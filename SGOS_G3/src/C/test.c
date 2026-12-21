@@ -1,0 +1,1 @@
+﻿int __test_main() { return 0xAABBCCDD; }

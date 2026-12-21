@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="../Cosmos.Executable.ELF/Cosmos.Executable.ELF/Cosmos.Executable.ELF.csproj" />
+  <Project Path="../Cosmos.Extensions/Cosmos.Extensions.Plugs/Cosmos.Extensions.Plugs.csproj" />
+  <Project Path="../Cosmos.Extensions/Cosmos.Extensions/Cosmos.Extensions.csproj" />
+  <Project Path="SGOS_G3/SGOS_G3.csproj" />
+</Solution>
