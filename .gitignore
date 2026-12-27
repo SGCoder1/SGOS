@@ -362,6 +362,8 @@ MigrationBackup/
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
 
-# COSMOS generated disk image
+# COSMOS generated files
 *.img
 .cosmos/
+output-x64/
+output-arm64/
