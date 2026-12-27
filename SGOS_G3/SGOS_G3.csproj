@@ -6,13 +6,20 @@
 
   <ItemGroup>
     <None Remove="Resources\img\PixelMouse.png" />
-	<GCCProject Include="src/C/" />
+    <GCCProject Include="src/C/" />
+    <CosmosIsoFile Include="Resources/img/cosmos-full-logo.png" IsoPath="assets/img/cosmos-full-logo.png" />
+    <CosmosIsoFile Include="Resources/img/cosmos-logo.png" IsoPath="assets/img/start.png" />
+    <CosmosIsoFile Include="Resources/img/PixelMouse.png" IsoPath="assets/img/mouse.png" />
+    <CosmosIsoFile Include="Resources/fnt/RadlushRegular.ttf" IsoPath="assets/fnt/radlush.ttf" />
+
+    <CosmosIsoFile Include="Resources/elf/test.elf" IsoPath="assets/elf/test.elf" />	  
   </ItemGroup>
-<PropertyGroup>
-	<Optimize>false</Optimize>
-	<DebugSymbols>true</DebugSymbols>
-	<DebugType>portable</DebugType>
-</PropertyGroup>
+  <PropertyGroup>
+    <CosmosEnableBootConsole>false</CosmosEnableBootConsole>
+    <Optimize>false</Optimize>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>portable</DebugType>
+  </PropertyGroup>
 
   <!-- Core kernel packages -->
   <ItemGroup>
@@ -27,14 +34,9 @@
     <ProjectReference Include="..\..\Cosmos.Executable.ELF\Cosmos.Executable.ELF\Cosmos.Executable.ELF.csproj" />
     <ProjectReference Include="..\..\Cosmos.Extensions\Cosmos.Extensions.Plugs\Cosmos.Extensions.Plugs.csproj" />
     <ProjectReference Include="..\..\Cosmos.Extensions\Cosmos.Extensions\Cosmos.Extensions.csproj" />
-	<PlugReference Include="Cosmos.Extensions.Plugs" />
+    <PlugReference Include="Cosmos.Extensions.Plugs" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Update="Resources\CustomFileResources.Designer.cs">
-      <DesignTime>True</DesignTime>
-      <AutoGen>True</AutoGen>
-      <DependentUpon>CustomFileResources.resx</DependentUpon>
-    </Compile>
     <Compile Update="Resources\ImageResources.Designer.cs">
       <DesignTime>True</DesignTime>
       <AutoGen>True</AutoGen>
@@ -42,10 +44,6 @@
     </Compile>
   </ItemGroup>
   <ItemGroup>
-    <EmbeddedResource Update="Resources\CustomFileResources.resx">
-      <Generator>ResXFileCodeGenerator</Generator>
-      <LastGenOutput>CustomFileResources.Designer.cs</LastGenOutput>
-    </EmbeddedResource>
     <EmbeddedResource Update="Resources\ImageResources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>ImageResources.Designer.cs</LastGenOutput>

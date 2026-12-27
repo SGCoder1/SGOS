@@ -118,20 +118,8 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <assembly alias="System.Windows.Forms" name="System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
-  <data name="FullCosmosLogo" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>cosmos-full-logo.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
   <data name="PixelMouse" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>img\PixelMouse.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="ProgressBar" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>img\progbar.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="ProgressBarInverted" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>img\progbar-inv.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="SmallCosmosLogo" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>cosmos-logo.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="Spleen6x12" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>fnt\spleen-6x12.psfu;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>

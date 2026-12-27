@@ -12,13 +12,13 @@ namespace SGOS_G3.GUI.Internal
 
         private static List<WindowObjectData>? m_windows;
 
-        internal static void Initialize()
+        internal static void Initialize(Canvas canvas)
         {
             // Be chunky unless element size pressures the GC
             m_windows = [];
             m_windows.EnsureCapacity(40);
             m_mainFont = PCScreenFont.LoadFont(ImageResources.Spleen6x12);
-            m_graphics = Canvas.GetFullScreen();
+            m_graphics = canvas;
         }
 
         internal static bool RegisterWindow(WindowObjectBase obj)

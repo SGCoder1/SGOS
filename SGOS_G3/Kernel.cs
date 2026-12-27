@@ -1,16 +1,18 @@
 using Cosmos.Executable.ELF;
+using Cosmos.Kernel.HAL.Devices.Storage;
 using Cosmos.Kernel.System;
 using Cosmos.Kernel.System.Diagnostics;
+using Cosmos.Kernel.System.FileSystem;
+using Cosmos.Kernel.System.FileSystem.Iso9660;
 using Cosmos.Kernel.System.Graphics;
 using Cosmos.Kernel.System.Input;
+using Cosmos.Kernel.System.Storage;
 using Cosmos.Kernel.System.Timers;
 using SGOS_G3.GUI;
 using SGOS_G3.GUI.Canvases;
 using SGOS_G3.GUI.Internal;
 using SGOS_G3.Resources;
 using SGOS_G3.Setup;
-using System.Runtime.CompilerServices;
-using System.Runtime.InteropServices;
 using Sys = Cosmos.Kernel.System;
 
 namespace SGOS_G3
@@ -38,20 +40,62 @@ namespace SGOS_G3
                 }
             }
 
-            WindowManager.Initialize();
+            // Load da CD or the OS dies
+
+            IBlockDevice? cdrom = StorageManager.GetDevice(StorageManager.DeviceCount - 1);
+            Log.WriteString("Getting CD-ROM");
+            if (cdrom is null)
+            {
+                throw new InvalidOperationException("CD-ROM device not found.");
+            }
+
+            if (!VfsManager.RegisterFileSystem("btcd", new Iso9660FileSystemType(cdrom)))
+            {
+                BeepError(2);
+                return;
+            }
+
+            if (!VfsManager.TryMount("btcd", "", MountFlags.ReadOnly, "/cdrm", out _))
+            {
+                BeepError(3);
+                return;
+            }
         }
 
         protected override void Run()
         {
-            KernelLoadCanvas kcanvas = new(Canvas.GetFullScreen());
-            kcanvas.Render();
+            KernelGraphics kg = new();
+
+            try
+            {
+                kg.Override(new ScreenStartup(), false);        
+                kg.StartLoop();
+
+                while (kg.IsOverriden)
+                {
+                    TimerManager.Wait(100);
+                }
+            }
+            catch (TypeInitializationException ex)
+            {
+                Errors.ThrowConsoleBsod(ex);
+            }
+            catch (Exception ex)
+            {
+                Errors.ThrowConsoleBsod(ex);
+            }
 
             if (!Directory.Exists("/0/"))
             {
                 try
                 {
-                    ModernSetup modern = new(Canvas.GetFullScreen());
-                    modern.Execute();
+                    TimerManager.Wait(400); // because yes
+
+                    kg.Override(new ModernSetup(), true);
+                    while (kg.State == KernelState.Running)
+                    {
+                        TimerManager.Wait(100);
+                    }
                 }
                 catch (Exception ex)
                 {
@@ -59,12 +103,10 @@ namespace SGOS_G3
                 }
             }
 
-            KernelGraphics kg = new();
 
             Window w = new();
             w.SetPosition(40, 40);
             w.SetSize(120, 40);
-            w.Visible = true;
 
             StatusCode result = kg.StartLoop();
 
@@ -85,7 +127,7 @@ namespace SGOS_G3
             try
             {
                 KernelNativeBridge bridge = new();
-                ElfReader exec = ElfReader.Open(new MemoryStream(CustomFileResources.Elf_x64_X));
+                ElfReader exec = ElfReader.Open(File.OpenRead("/cdrm/assets/elf/x64.elf"));
                 exec.LoadImage();
                 exec.Execute();
             }
@@ -96,6 +138,17 @@ namespace SGOS_G3
             }
 
             return 0;
+        }
+
+        private void BeepError(int count)
+        {
+            for (int i = 0; i < count; i++)
+            {
+                Console.Beep(40, 200);
+                TimerManager.Wait(500);
+            }
+
+            this.Stop();
         }
     }
 }

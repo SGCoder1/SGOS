@@ -1,20 +1,15 @@
-﻿using Cosmos.Extensions;
-using Cosmos.Kernel.System.Graphics;
+﻿using Cosmos.Kernel.System.Graphics;
 using Cosmos.Kernel.System.Timers;
 using SGOS_G3.Resources;
-using System;
-using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations;
 using System.Diagnostics;
 using System.Drawing;
-using System.Text;
 
 namespace SGOS_G3.GUI.Canvases
 {
     internal sealed class KernelLoadCanvas
     {
-        private static Png s_cosmos_icon = new(ImageResources.SmallCosmosLogo);
-        private static Png s_cosmos_full = new(ImageResources.FullCosmosLogo);
+        private static Png s_cosmos_icon = new(Constants.StartLogoAssetPath);
+        private static Png s_cosmos_full = new(Constants.CosmosLogoAssetPath);
 
         private Canvas m_canvas;
 
@@ -30,12 +25,8 @@ namespace SGOS_G3.GUI.Canvases
             m_canvas.Display();
 
             TimerManager.Wait(1050);
-            Task t = new(LoadingProgressBarThread);
-            t.Start();
-            t.Wait();
-
-            m_canvas.DrawRectangle(Color.Black, 145, 64, 960, 300);
-            m_canvas.Display();
+            LoadingProgressBarThread();
+            LogoFadeOut();
         }
 
         private void LoadingProgressBarThread()
@@ -59,9 +50,27 @@ namespace SGOS_G3.GUI.Canvases
                 prog.RenderTick();
                 m_canvas.Display();
             }
-            
+
             prog.IsIndeterminable = false;
             prog.Clear();
+            m_canvas.Display();
+        }
+
+        private void LogoFadeOut()
+        {
+            for (int opacity = 255; opacity >= 0; opacity -= 30)
+            {
+                if (opacity < 0)
+                {
+                    opacity = 0;
+                }
+
+                m_canvas.DrawFilledRectangle(Color.Black, 145, 64, 960, 300);
+                m_canvas.DrawImage(s_cosmos_full, 145, 64, 960, 300, (byte)opacity);
+                m_canvas.Display();
+            }
+
+            m_canvas.DrawFilledRectangle(Color.Black, 145, 64, 960, 300);
             m_canvas.Display();
         }
     }

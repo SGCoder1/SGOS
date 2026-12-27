@@ -23,6 +23,8 @@ namespace SGOS_G3.GUI
             }
         }
 
+        internal bool ShowImmediately { get; set; }
+
         internal DOSCanvas(Canvas canvas)
         {
             m_canvas = canvas;
@@ -42,7 +44,11 @@ namespace SGOS_G3.GUI
             
             int coord = start * s_console_font.Height;
             m_canvas.DrawFilledRectangle(m_background, 0, coord, Console.WindowWidth * s_console_font.Width, length * s_console_font.Height);
-            m_canvas.Display();
+            
+            if (ShowImmediately)
+            {
+                m_canvas.Display();
+            }
         }
 
         internal void ClearBind(int index)
@@ -67,19 +73,58 @@ namespace SGOS_G3.GUI
             int x = s_console_font.Width * left;
             int y = s_console_font.Height * top;
             m_canvas.DrawFilledRectangle(m_background, x, y, s_console_font.Width * length, s_console_font.Height);
-            m_canvas.Display();
+
+            if (ShowImmediately)
+            {
+                m_canvas.Display();
+            }
         }
 
-        internal void Draw(int left, int top, string? value)
+        internal void Draw(int left, int top, string? value, bool indent = false)
         {
             value ??= "Text";
 
-            int x = s_console_font.Width * left;
-            int y = s_console_font.Height * top;
+            int cfw = s_console_font.Width;
+            int cfh = s_console_font.Height;
 
-            m_canvas.DrawFilledRectangle(m_background, x, y, s_console_font.Width * value.Length, s_console_font.Height);
+            int x = cfw * left;
+            int y = cfh * top;
+
+            if (indent)
+            {
+                int consoleWidth = m_canvas.Width / cfw;
+                int charCount = consoleWidth - left;
+                int pos = 0;
+                
+                while (pos < value.Length)
+                {
+                    if (value.Length - pos < charCount)
+                    {
+                        charCount = value.Length - pos;
+                    }
+
+                    m_canvas.DrawFilledRectangle(m_background, x, y, cfw * charCount, cfh);
+                    m_canvas.DrawString(value.Substring(pos, charCount), s_console_font, Color.White, x, y);
+                    pos += charCount;
+                    y += cfh;
+                }
+
+                if (ShowImmediately)
+                {
+                    m_canvas.Display();
+                }
+
+                return;
+            }
+
+
+            m_canvas.DrawFilledRectangle(m_background, x, y, cfw * value.Length, cfh);
             m_canvas.DrawString(value, s_console_font, Color.White, x, y);
-            m_canvas.Display();
+            
+            if (ShowImmediately)
+            {
+                m_canvas.Display();
+            }
         }
 
         internal void Draw(int left, int top, ConsoleColor foreground, string? text)
@@ -91,6 +136,14 @@ namespace SGOS_G3.GUI
             Console.Write(text);
         }
 
+        internal void DrawCentered(int top, string? value, bool indent = false)
+        {
+            value ??= "Text";
+            int consoleWidth = m_canvas.Width / s_console_font.Width;
+            int startX = (consoleWidth - value.Length) / 2;
+            Draw(startX, top, value, indent);
+        }
+
         internal void DrawOther(int left, int top, ConsoleColor background, int length)
         {
             int x = s_console_font.Width * left;
@@ -98,7 +151,11 @@ namespace SGOS_G3.GUI
 
             Color otherBackground = Convert(background);
             m_canvas.DrawFilledRectangle(otherBackground, x, y, s_console_font.Width * length, s_console_font.Height);
-            m_canvas.Display();
+
+            if (ShowImmediately)
+            {
+                m_canvas.Display();
+            }
         }
 
         internal void DrawOther(int left, int top, ConsoleColor background, string? value)
@@ -110,7 +167,11 @@ namespace SGOS_G3.GUI
             Color otherBackground = Convert(background);
             m_canvas.DrawFilledRectangle(otherBackground, x, y, s_console_font.Width * value.Length, s_console_font.Height);
             m_canvas.DrawString(value, s_console_font, Color.White, x, y);
-            m_canvas.Display();
+            
+            if (ShowImmediately)
+            {
+                m_canvas.Display();
+            }
         }
 
         internal void DrawOther(int left, int top, ConsoleColor background, ConsoleColor foreground, string? value)
@@ -122,7 +183,11 @@ namespace SGOS_G3.GUI
             Color otherBackground = Convert(background);
             m_canvas.DrawFilledRectangle(otherBackground, x, y, s_console_font.Width * value.Length, s_console_font.Height);
             m_canvas.DrawString(value, s_console_font, Convert(foreground), x, y);
-            m_canvas.Display();
+            
+            if (ShowImmediately)
+            {
+                m_canvas.Display();
+            }
         }
 
         internal void WriteFooter()
@@ -146,7 +211,7 @@ namespace SGOS_G3.GUI
                 int x = s_console_font.Width * pos;
                 int y = s_console_font.Height * wht;
 
-                if (i < 4 && !string.IsNullOrEmpty(m_binds[i+1].description) && m_binds[i+1].key != 0)
+                if (i < 4 && !m_binds[i + 1].Equals(default(ConsoleControlBind)))
                 {
                     optionToWrite += " | ";
                 }
@@ -155,14 +220,17 @@ namespace SGOS_G3.GUI
                 m_canvas.DrawString(optionToWrite, s_console_font, Color.Black, x, y);
             }
 
-            m_canvas.Display();
+            if (ShowImmediately)
+            {
+                m_canvas.Display();
+            }
         }
 
         internal void SetBind(int index, ConsoleKey key, string description)
         {
             if (description.Length > 12)
             {
-                throw new StringTooLongException("Description cannot be longer than 10 characters long.", description);
+                throw new StringTooLongException("Description cannot be longer than 12 characters long.", description);
             }
 
             ref ConsoleControlBind bind = ref m_binds[index];

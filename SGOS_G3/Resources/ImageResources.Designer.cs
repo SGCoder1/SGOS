@@ -63,49 +63,9 @@ namespace SGOS_G3.Resources {
         /// <summary>
         ///   Looks up a localized resource of type System.Byte[].
         /// </summary>
-        internal static byte[] FullCosmosLogo {
-            get {
-                object obj = ResourceManager.GetObject("FullCosmosLogo", resourceCulture);
-                return ((byte[])(obj));
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized resource of type System.Byte[].
-        /// </summary>
         internal static byte[] PixelMouse {
             get {
                 object obj = ResourceManager.GetObject("PixelMouse", resourceCulture);
-                return ((byte[])(obj));
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized resource of type System.Byte[].
-        /// </summary>
-        internal static byte[] ProgressBar {
-            get {
-                object obj = ResourceManager.GetObject("ProgressBar", resourceCulture);
-                return ((byte[])(obj));
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized resource of type System.Byte[].
-        /// </summary>
-        internal static byte[] ProgressBarInverted {
-            get {
-                object obj = ResourceManager.GetObject("ProgressBarInverted", resourceCulture);
-                return ((byte[])(obj));
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized resource of type System.Byte[].
-        /// </summary>
-        internal static byte[] SmallCosmosLogo {
-            get {
-                object obj = ResourceManager.GetObject("SmallCosmosLogo", resourceCulture);
                 return ((byte[])(obj));
             }
         }
