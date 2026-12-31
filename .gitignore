@@ -367,3 +367,6 @@ FodyWeavers.xsd
 .cosmos/
 output-x64/
 output-arm64/
+
+# Site Output
+_site/
